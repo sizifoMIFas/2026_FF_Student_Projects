@@ -22,7 +22,7 @@ Differences in irregular entries and exits of leadership posts across continents
 - `data/raw/`: the original download, never edited
 - `data/processed/`: tables written by scripts
 - `scripts/`: one script per step
-- `results/`: tables (CSV) and figures (PNG) of irregular entry and exit shares by continent and decade, written by `scripts/3_analyze.py`
+- `results/`: tables (CSV) and figures (PNG) of irregular entry and exit shares by continent and decade, written by `scripts/3_analyze.py`, `scripts/4_sensitivity_analysis.py` and `scripts/5_results.py`
 
 ## Pre-registration (decisions made before the analysis)
 
@@ -57,6 +57,38 @@ I will repeat the analysis with Russia in Asia and the Middle East outside of As
 - "Natural Death" and "Retired Due to Ill Health" stay in the denominator as
   not irregular. The data is taken at face value.
 
+## Results
+
+**Answer.** In 1900-1999, irregular changes of leader were common in Africa and rare in Europe and Oceania, and in every continent irregular exits were about as common as irregular entries or somewhat more common. Over all continents, 20.3% of known entries (507 of 2494) and 23.4% of known exits (556 of 2380) were irregular.
+
+Main analysis (Middle East counted in Asia). Share of known cases that were irregular, with its standard error in percentage points:
+
+| Continent | Entries: N | Irregular | Share ± SE | Exits: N | Irregular | Share ± SE |
+|---|---|---|---|---|---|---|
+| Africa | 290 | 123 | 42.4% ± 2.9 | 245 | 124 | 50.6% ± 3.2 |
+| Asia | 487 | 118 | 24.2% ± 1.9 | 451 | 139 | 30.8% ± 2.2 |
+| Europe | 921 | 68 | 7.4% ± 0.9 | 902 | 85 | 9.4% ± 1.0 |
+| North America | 347 | 95 | 27.4% ± 2.4 | 340 | 102 | 30.0% ± 2.5 |
+| Oceania | 76 | 2 | 2.6% ± 1.8 | 71 | 2 | 2.8% ± 2.0 |
+| South America | 373 | 101 | 27.1% ± 2.3 | 371 | 104 | 28.0% ± 2.3 |
+
+By decade (tables: `results/by_decade.csv`):
+- Africa's irregular exits were 61-63% in each of the 1960s, 1970s and 1980s (N of 41-50 per decade, standard error about 7 points) and fell to 41% in the 1990s. Irregular entries peaked at 55% in the 1970s and 1980s.
+- Europe stayed below about 10% in almost every decade. The exceptions are the 1910s (19% of entries, 21% of exits) and the 1940s (19% of entries, 25% of exits), the decades of the two world wars.
+- Entry and exit shares move together: the correlation across the 60 continent-decade cells is 0.96 (0.94 for cells with at least 10 cases). This describes a pattern and does not show that one causes the other.
+- Early decades for Africa and Oceania rest on very few cases. The figures mark cells with fewer than 10 known cases.
+
+**Sensitivity analysis** (Middle East separate, Russia in Asia). The totals do not change (507 irregular entries, 556 irregular exits). Africa stays highest and Europe and Oceania lowest. Asia falls to 22.1% of entries and 28.5% of exits, and the Middle East is 31.1% of entries and 39.1% of exits. The differences among Asia, North America and South America stay within about two standard errors.
+
+**Files.**
+- Tables, main analysis: [`results/by_continent.csv`](results/by_continent.csv), [`results/by_decade.csv`](results/by_decade.csv)
+- Tables, sensitivity analysis: [`results/by_continent_sensitivity.csv`](results/by_continent_sensitivity.csv), [`results/by_decade_sensitivity.csv`](results/by_decade_sensitivity.csv)
+- Figures (each also with a `_sensitivity` version): [`fig1_by_continent.png`](results/fig1_by_continent.png) (bars by continent), [`fig2_by_decade.png`](results/fig2_by_decade.png) (lines by decade), [`fig3_entry_vs_exit.png`](results/fig3_entry_vs_exit.png) (entry share against exit share), [`fig4_entries_per_continent.png`](results/fig4_entries_per_continent.png) and [`fig4_exits_per_continent.png`](results/fig4_exits_per_continent.png) (one graph per continent)
+
+![Irregular entries and exits by continent](results/fig1_by_continent.png)
+
+![Irregular entries and exits by continent and decade](results/fig2_by_decade.png)
+
 ## How to rebuild
 
 From this folder, written and tested with Python 3.14:
@@ -65,8 +97,9 @@ From this folder, written and tested with Python 3.14:
 pip install -r requirements.txt
 python scripts/1_txt_to_csv.py   # raw txt -> data/processed/Archigos_4.1.csv
 python scripts/2_clean_data.py   # adds continent, flags, decades -> data/processed/Archigos_4.1_clean.csv
-python scripts/3_analyze.py      # shares by continent and decade -> results/by_decade.csv
-python scripts/4_sensitivity_analysis.py   # Middle East separate, Russia in Asia -> results/sensitivity_by_decade.csv
+python scripts/3_analyze.py      # shares by continent and by continent and decade -> results/by_continent.csv, results/by_decade.csv
+python scripts/4_sensitivity_analysis.py   # Middle East separate, Russia in Asia -> results/by_continent_sensitivity.csv, results/by_decade_sensitivity.csv
+python scripts/5_results.py      # figures -> results/*.png
 ```
 
 `scripts/explore.py` is for exploration only and is not part of the rebuild.
